@@ -7,7 +7,7 @@
 (function (global) {
   'use strict';
 
-  var SESSION_KEY = 'campus_session_v5';
+  var SESSION_KEY = 'campus_session_v6';
 
   function getSession() {
     try {

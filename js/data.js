@@ -112,7 +112,7 @@
       role: 'student',
       studentId: 'STU2026001',
       password: 'student123',
-      name: 'Asmaa',
+      name: 'Samaa',
       phone: '+1 (555) 234-8910',
       level: 'Year 3',
       gpa: 3.74,

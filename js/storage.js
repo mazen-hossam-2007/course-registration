@@ -13,11 +13,11 @@
   'use strict';
 
   var KEYS = {
-    USERS: 'campus_users_v5',
-    COURSES: 'campus_courses_v5',
-    REGISTRATIONS: 'campus_registrations_v5',
-    DEPARTMENTS: 'campus_departments_v5',
-    LECTURERS: 'campus_lecturers_v5'
+    USERS: 'campus_users_v6',
+    COURSES: 'campus_courses_v6',
+    REGISTRATIONS: 'campus_registrations_v6',
+    DEPARTMENTS: 'campus_departments_v6',
+    LECTURERS: 'campus_lecturers_v6'
   };
 
   function clone(obj) {
