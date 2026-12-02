@@ -112,7 +112,7 @@
       role: 'student',
       studentId: 'STU2026001',
       password: 'student123',
-      name: 'Layla Al-Mansoor',
+      name: 'Asmaa',
       phone: '+1 (555) 234-8910',
       level: 'Year 3',
       gpa: 3.74,

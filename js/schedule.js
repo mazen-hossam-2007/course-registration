@@ -98,6 +98,7 @@
         greetingEl.textContent = 'Welcome back, ' + freshUser.name;
       }
       if (identityMetaEl) {
+        var hasGpa = freshUser.gpa !== null && freshUser.gpa !== undefined;
         identityMetaEl.innerHTML =
           '<span class="mono">' +
           UI.escapeHtml(freshUser.studentId) +
@@ -106,10 +107,12 @@
           '<span>' +
           UI.escapeHtml(freshUser.level || 'Undergraduate') +
           '</span>' +
-          '<span class="meta-sep" aria-hidden="true">·</span>' +
-          '<span class="tabular-nums">GPA ' +
-          UI.escapeHtml(Number(freshUser.gpa || 0).toFixed(2)) +
-          '</span>';
+          (hasGpa
+            ? '<span class="meta-sep" aria-hidden="true">·</span>' +
+              '<span class="tabular-nums">GPA ' +
+              UI.escapeHtml(Number(freshUser.gpa).toFixed(2)) +
+              '</span>'
+            : '');
       }
 
       var totalCredits = 0;

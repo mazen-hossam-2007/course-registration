@@ -87,7 +87,7 @@
         icons.crest +
         '</span>' +
         '<span class="brand-text">' +
-        '<span class="brand-name">CAMPUS</span>' +
+        '<span class="brand-name">University</span>' +
         '<span class="brand-sub">Course Registration</span>' +
         '</span>' +
         '</a>' +

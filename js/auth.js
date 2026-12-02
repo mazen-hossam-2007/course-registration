@@ -7,7 +7,7 @@
 (function (global) {
   'use strict';
 
-  var SESSION_KEY = 'campus_session_v4';
+  var SESSION_KEY = 'campus_session_v5';
 
   function getSession() {
     try {
@@ -118,7 +118,6 @@
     var name = String(input.name || '').trim();
     var phone = String(input.phone || '').trim();
     var level = String(input.level || '').trim() || 'Year 1';
-    var gpaRaw = input.gpa === '' || input.gpa === undefined ? 3.0 : Number(input.gpa);
     var password = String(input.password || '');
     var confirmPassword = String(input.confirmPassword || '');
 
@@ -143,14 +142,6 @@
         ok: false,
         field: 'phone',
         error: 'Please enter a valid contact phone number.'
-      };
-    }
-
-    if (Number.isNaN(gpaRaw) || gpaRaw < 0 || gpaRaw > 4.0) {
-      return {
-        ok: false,
-        field: 'gpa',
-        error: 'GPA must be a number between 0.00 and 4.00.'
       };
     }
 
@@ -190,7 +181,7 @@
       name: name,
       phone: phone,
       level: level,
-      gpa: Number(gpaRaw.toFixed(2)),
+      gpa: null,
       completedCourses: ['CS101', 'MATH101', 'ENG101']
     };
 
@@ -360,7 +351,6 @@
       name: document.getElementById('reg-full-name'),
       phone: document.getElementById('reg-phone'),
       level: document.getElementById('reg-level'),
-      gpa: document.getElementById('reg-gpa'),
       password: document.getElementById('reg-password'),
       confirmPassword: document.getElementById('reg-confirm-password')
     };
@@ -399,7 +389,6 @@
           name: fields.name ? fields.name.value : '',
           phone: fields.phone ? fields.phone.value : '',
           level: fields.level ? fields.level.value : '',
-          gpa: fields.gpa ? fields.gpa.value : '',
           password: fields.password ? fields.password.value : '',
           confirmPassword: fields.confirmPassword ? fields.confirmPassword.value : ''
         });

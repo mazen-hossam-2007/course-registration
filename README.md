@@ -1,4 +1,4 @@
-# CAMPUS — Student Course Registration System
+# University — Student Course Registration System
 
 A responsive, multi-page **Student Course Registration System** front-end built exclusively with **HTML5**, **CSS3**, and **Vanilla JavaScript (ES6+)** with no external libraries, frameworks, or runtime dependencies.
 
