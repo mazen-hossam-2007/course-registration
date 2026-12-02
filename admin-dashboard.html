@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Console — CAMPUS Course Registration</title>
+    <meta
+      name="description"
+      content="Academic administrator portal to browse, create, update, and remove university courses and sections."
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <script defer src="js/data.js"></script>
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/registration.js"></script>
+    <script defer src="js/ui.js"></script>
+    <script defer src="js/admin.js"></script>
+  </head>
+  <body data-page="admin-dashboard">
+    <a class="skip-link" href="#main-content">Skip to admin course management</a>
+
+    <div class="app-shell">
+      <aside class="app-sidebar" id="app-sidebar" aria-label="Sidebar navigation"></aside>
+      <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+      <div class="app-main-wrap">
+        <header class="app-topbar" id="app-topbar"></header>
+
+        <main class="app-content" id="main-content">
+          <div class="page-header">
+            <div>
+              <div class="page-kicker">Registrar Administration</div>
+              <h1 class="page-title">Course Management</h1>
+              <p class="page-subtitle">
+                Add new courses, edit section schedules and capacities, or retire offerings from the
+                Fall 2026 catalog.
+              </p>
+            </div>
+            <div class="page-actions">
+              <a class="btn btn-secondary" href="courses.html">Browse Public Catalog</a>
+              <button type="button" class="btn btn-primary" id="add-course-btn">
+                + Add New Course
+              </button>
+            </div>
+          </div>
+
+          <div id="admin-alert"></div>
+
+          <section
+            class="stats-grid stats-grid-4"
+            id="admin-stats"
+            aria-label="System catalog summary"
+          ></section>
+
+          <section class="filter-toolbar filter-toolbar-admin" aria-label="Filter managed courses">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="admin-search-input">Search Catalog</label>
+              <input
+                type="search"
+                id="admin-search-input"
+                class="form-control"
+                placeholder="Search by course code, title, or keyword..."
+              />
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="admin-filter-department">Department</label>
+              <select id="admin-filter-department" class="form-control">
+                <option value="">All Departments</option>
+              </select>
+            </div>
+
+            <div>
+              <a class="btn btn-secondary" href="courses.html">Catalog View</a>
+            </div>
+          </section>
+
+          <section class="panel" aria-label="Managed course directory">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Courses &amp; Section Capacities</h2>
+                <p class="panel-subtitle">
+                  Changes made here immediately update the student course catalog and schedules.
+                </p>
+              </div>
+            </div>
+            <div id="admin-courses-table"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

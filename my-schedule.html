@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Weekly Schedule — CAMPUS Course Registration</title>
+    <meta
+      name="description"
+      content="Inspect your weekly academic timetable, review registration confirmations, and drop registered courses."
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <script defer src="js/data.js"></script>
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/registration.js"></script>
+    <script defer src="js/ui.js"></script>
+    <script defer src="js/schedule.js"></script>
+  </head>
+  <body data-page="my-schedule">
+    <a class="skip-link" href="#main-content">Skip to schedule content</a>
+
+    <div class="app-shell">
+      <aside class="app-sidebar" id="app-sidebar" aria-label="Sidebar navigation"></aside>
+      <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+      <div class="app-main-wrap">
+        <header class="app-topbar" id="app-topbar"></header>
+
+        <main class="app-content" id="main-content">
+          <div class="page-header">
+            <div>
+              <div class="page-kicker">Weekly Timetable</div>
+              <h1 class="page-title">My Schedule</h1>
+              <p class="page-subtitle">
+                Saturday through Thursday class blocks generated directly from your confirmed course
+                registrations.
+              </p>
+            </div>
+            <div class="page-actions">
+              <a class="btn btn-secondary" href="student-dashboard.html">Back to Dashboard</a>
+              <a class="btn btn-primary" href="courses.html">Add Another Course</a>
+            </div>
+          </div>
+
+          <div id="schedule-alert"></div>
+
+          <section id="timetable-container" aria-label="Weekly calendar timetable" style="margin-bottom: 24px;"></section>
+
+          <section id="registered-list-container" style="margin-bottom: 24px;"></section>
+
+          <section id="dropped-history-container"></section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

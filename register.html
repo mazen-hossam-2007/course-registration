@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Student Account — CAMPUS Course Registration</title>
+    <meta
+      name="description"
+      content="Register a new student account using your University ID to browse and enroll in courses."
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+    <script defer src="js/data.js"></script>
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/ui.js"></script>
+    <script defer src="js/auth.js"></script>
+  </head>
+  <body data-page="register">
+    <a class="skip-link" href="#register-main">Skip to registration form</a>
+
+    <div class="auth-page">
+      <aside class="auth-brand-panel" aria-label="Student account registration overview">
+        <div>
+          <div class="auth-brand-header">
+            <span class="auth-brand-logo" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3L3 7.5 12 12l9-4.5L12 3z" />
+                <path d="M6 10.5V16c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-5.5" />
+                <path d="M21 8v6" />
+              </svg>
+            </span>
+            <div>
+              <div class="auth-brand-title">CAMPUS</div>
+              <div class="auth-brand-subtitle">Student Course Registration</div>
+            </div>
+          </div>
+
+          <div class="auth-editorial-copy">
+            <span class="auth-term-label">New Student Onboarding</span>
+            <h1>Activate your university registration profile.</h1>
+            <p>
+              Create your student portal credentials to explore available departments, check
+              course prerequisites, and reserve your seats for the upcoming semester.
+            </p>
+
+            <div class="auth-pillars">
+              <div class="auth-pillar-item">
+                <strong>Unique University ID</strong>
+                <span>Duplicate IDs are automatically checked against the student directory.</span>
+              </div>
+              <div class="auth-pillar-item">
+                <strong>Immediate Catalog Access</strong>
+                <span>Once created, sign in immediately to browse sections and manage your schedule.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <svg
+          class="auth-architectural-grid"
+          viewBox="0 0 200 200"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1"
+          aria-hidden="true"
+        >
+          <rect x="20" y="20" width="160" height="160" />
+          <line x1="20" y1="60" x2="180" y2="60" />
+          <line x1="20" y1="100" x2="180" y2="100" />
+          <line x1="20" y1="140" x2="180" y2="140" />
+          <line x1="60" y1="20" x2="60" y2="180" />
+          <line x1="100" y1="20" x2="100" y2="180" />
+          <line x1="140" y1="20" x2="140" y2="180" />
+          <circle cx="100" cy="100" r="40" />
+        </svg>
+
+        <footer class="auth-brand-footer">
+          CAMPUS Coursework Project · Local Browser Simulation (No Server)
+        </footer>
+      </aside>
+
+      <main class="auth-form-panel" id="register-main">
+        <div class="auth-form-container">
+          <div class="auth-form-header">
+            <h2>Create Student Account</h2>
+            <p>Educational browser demo only — saved locally in your browser. Do not use a real password.</p>
+          </div>
+
+          <div id="register-alert"></div>
+
+          <form id="register-form" autocomplete="off" novalidate>
+            <div class="form-row-2col">
+              <div class="form-group">
+                <label class="form-label" for="reg-student-id">University ID</label>
+                <input
+                  type="text"
+                  id="reg-student-id"
+                  name="studentId"
+                  class="form-control mono"
+                  placeholder="e.g., STU2026045"
+                  autocomplete="off"
+                  required
+                />
+                <div class="field-error" id="reg-studentId-error" aria-live="polite"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="reg-phone">Phone Number</label>
+                <input
+                  type="tel"
+                  id="reg-phone"
+                  name="phone"
+                  class="form-control"
+                  placeholder="+1 (555) 200-3400"
+                  autocomplete="off"
+                  required
+                />
+                <div class="field-error" id="reg-phone-error" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-full-name">Full Name</label>
+              <input
+                type="text"
+                id="reg-full-name"
+                name="name"
+                class="form-control"
+                placeholder="e.g., Omar Farooq"
+                autocomplete="off"
+                required
+              />
+              <div class="field-error" id="reg-name-error" aria-live="polite"></div>
+            </div>
+
+            <div class="form-row-2col">
+              <div class="form-group">
+                <label class="form-label" for="reg-level">Academic Level</label>
+                <select id="reg-level" name="level" class="form-control">
+                  <option value="Year 1">Year 1</option>
+                  <option value="Year 2">Year 2</option>
+                  <option value="Year 3">Year 3</option>
+                  <option value="Year 4">Year 4</option>
+                </select>
+                <div class="field-error" id="reg-level-error" aria-live="polite"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="reg-gpa">Current GPA (0.00–4.00)</label>
+                <input
+                  type="number"
+                  id="reg-gpa"
+                  name="gpa"
+                  class="form-control tabular-nums"
+                  min="0"
+                  max="4"
+                  step="0.01"
+                  value="3.20"
+                />
+                <div class="field-error" id="reg-gpa-error" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-password">Demo Passcode</label>
+              <div class="password-input-wrap">
+                <input
+                  type="password"
+                  id="reg-password"
+                  name="password"
+                  class="form-control"
+                  placeholder="Minimum 6 characters"
+                  autocomplete="off"
+                  required
+                />
+                <button
+                  type="button"
+                  id="toggle-reg-password"
+                  class="password-toggle-btn"
+                  aria-label="Show password"
+                >
+                  Show
+                </button>
+              </div>
+              <div class="field-error" id="reg-password-error" aria-live="polite"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-confirm-password">Confirm Passcode</label>
+              <div class="password-input-wrap">
+                <input
+                  type="password"
+                  id="reg-confirm-password"
+                  name="confirmPassword"
+                  class="form-control"
+                  placeholder="Re-enter your demo passcode"
+                  autocomplete="off"
+                  required
+                />
+                <button
+                  type="button"
+                  id="toggle-reg-confirm"
+                  class="password-toggle-btn"
+                  aria-label="Show confirm password"
+                >
+                  Show
+                </button>
+              </div>
+              <div class="field-error" id="reg-confirmPassword-error" aria-live="polite"></div>
+            </div>
+
+            <div class="auth-submit-row">
+              <button type="submit" class="btn btn-primary">Create Student Account</button>
+            </div>
+          </form>
+
+          <div class="auth-alt-link">
+            Already registered? <a href="login.html">Back to Sign In</a>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

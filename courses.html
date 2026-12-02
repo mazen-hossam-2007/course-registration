@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course Catalog — CAMPUS Course Registration</title>
+    <meta
+      name="description"
+      content="Browse and search available Fall 2026 university courses by code, title, department, or credit hours."
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <script defer src="js/data.js"></script>
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/registration.js"></script>
+    <script defer src="js/ui.js"></script>
+    <script defer src="js/courses.js"></script>
+  </head>
+  <body data-page="courses">
+    <a class="skip-link" href="#main-content">Skip to course catalog</a>
+
+    <div class="app-shell">
+      <aside class="app-sidebar" id="app-sidebar" aria-label="Sidebar navigation"></aside>
+      <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+      <div class="app-main-wrap">
+        <header class="app-topbar" id="app-topbar"></header>
+
+        <main class="app-content" id="main-content">
+          <div class="page-header">
+            <div>
+              <div class="page-kicker">Academic Directory</div>
+              <h1 class="page-title">Course Catalog</h1>
+              <p class="page-subtitle">
+                Search available university courses, review prerequisites, and inspect open section
+                capacities.
+              </p>
+            </div>
+            <div class="page-actions" id="catalog-header-actions"></div>
+          </div>
+
+          <section class="filter-toolbar" aria-label="Search and filter courses">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="course-search-input">Search Courses</label>
+              <input
+                type="search"
+                id="course-search-input"
+                class="form-control"
+                placeholder="Search by code, title, keyword, or instructor..."
+              />
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="filter-department">Department</label>
+              <select id="filter-department" class="form-control">
+                <option value="">All Departments</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="filter-credits">Credit Hours</label>
+              <select id="filter-credits" class="form-control">
+                <option value="">Any Credits</option>
+                <option value="2">2 Credit Hours</option>
+                <option value="3">3 Credit Hours</option>
+                <option value="4">4 Credit Hours</option>
+              </select>
+            </div>
+
+            <div>
+              <button type="button" class="btn btn-secondary" id="clear-filters-btn">
+                Clear Filters
+              </button>
+            </div>
+          </section>
+
+          <div class="results-bar">
+            <span id="results-count" aria-live="polite">Loading courses...</span>
+          </div>
+
+          <section id="courses-grid" aria-label="Course results"></section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course Details — CAMPUS Course Registration</title>
+    <meta
+      name="description"
+      content="Inspect course prerequisites, section schedules, room assignments, seat capacities, and enroll."
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <script defer src="js/data.js"></script>
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/registration.js"></script>
+    <script defer src="js/ui.js"></script>
+    <script defer src="js/courses.js"></script>
+  </head>
+  <body data-page="course-details">
+    <a class="skip-link" href="#main-content">Skip to course details</a>
+
+    <div class="app-shell">
+      <aside class="app-sidebar" id="app-sidebar" aria-label="Sidebar navigation"></aside>
+      <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+      <div class="app-main-wrap">
+        <header class="app-topbar" id="app-topbar"></header>
+
+        <main class="app-content" id="main-content">
+          <div id="details-alert"></div>
+          <div id="course-details-root"></div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
